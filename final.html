@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CesiumJS Certification: Satellite Communications Explorer</title>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.148.1/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "cesium": "https://cesium.com/downloads/cesiumjs/releases/1.148.1/Build/Cesium/index.js",
+      "satellite.js": "https://unpkg.com/satellite.js@5.0.0/dist/satellite.es.js"
+    }
+  }
+  </script>
+
+  <style>
+    .overlay {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #ffffff;
+      padding: 8px;
+      border-radius: 6px;
+      font-family: sans-serif;
+      z-index: 2;
+      font-size: 12px;
+    }
+
+    #accessPanel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    #accessTitle {
+      margin: 0 0 4px;
+      font-size: 13px;
+    }
+
+    .cone-controls,
+    .satellite-controls {
+      margin: 6px 0;
+      padding: 4px 8px 8px;
+    }
+
+    #satelliteControls {
+      max-width: 22rem;
+    }
+
+    .cone-controls div {
+      display: grid;
+      grid-template-columns: 1fr 8rem 4ch;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cone-controls input[type="number"] {
+      width: 6ch;
+    }
+
+    html,
+    body,
+    #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="cesiumContainer"></div>
+  <div class="overlay">
+    CesiumJS Practical Application 1<br>
+    <br>
+    <!-- INPUT EDITS BELOW: author name -->
+    Written by Nathan Thorn<br>
+    <p style="max-width: 42ch">This application visualizes inter-satellite links (ISLs) and ground-satellite links (GSLs) between ground stations and multiple propagated satellites. It also detects when ground stations are reachable via the network formed by ground stations and satellites.</p>
+    <button id="laneStadiumButton">Lane Stadium</button>
+    <button id="buckinghamPalaceButton">Buckingham Palace</button>
+    <fieldset class="satellite-controls">
+      <legend>Satellites</legend>
+      <select id="satelliteControls" aria-label="Select a satellite" disabled>
+        <option value="" selected disabled>No satellites loaded</option>
+      </select>
+    </fieldset>
+    <button id="azElButton" aria-pressed="true">Show elevation cones</button>
+    <fieldset class="cone-controls">
+      <legend>Lane Stadium cone</legend>
+      <div>
+        <label for="laneElevation">Minimum elevation</label>
+        <input id="laneElevation" type="range" min="1" max="89" value="10">
+        <output id="laneElevationValue" for="laneElevation">10&deg;</output>
+      </div>
+      <div>
+        <label for="laneConeHeight">Height (km)</label>
+        <input id="laneConeHeight" type="number" min="1" max="10000" step="any" value="500" required>
+      </div>
+      <div>
+        <label for="laneConeColor">Color</label>
+        <input id="laneConeColor" type="color" value="#ff0000">
+      </div>
+      <div>
+        <label for="laneConeOpacity">Opacity</label>
+        <input id="laneConeOpacity" type="range" min="0" max="100" value="50">
+        <output id="laneConeOpacityValue" for="laneConeOpacity">50%</output>
+      </div>
+    </fieldset>
+    <fieldset class="cone-controls">
+      <legend>Buckingham Palace cone</legend>
+      <div>
+        <label for="palaceElevation">Minimum elevation</label>
+        <input id="palaceElevation" type="range" min="1" max="89" value="10">
+        <output id="palaceElevationValue" for="palaceElevation">10&deg;</output>
+      </div>
+      <div>
+        <label for="palaceConeHeight">Height (km)</label>
+        <input id="palaceConeHeight" type="number" min="1" max="10000" step="any" value="500" required>
+      </div>
+      <div>
+        <label for="palaceConeColor">Color</label>
+        <input id="palaceConeColor" type="color" value="#00ffff">
+      </div>
+      <div>
+        <label for="palaceConeOpacity">Opacity</label>
+        <input id="palaceConeOpacity" type="range" min="0" max="100" value="50">
+        <output id="palaceConeOpacityValue" for="palaceConeOpacity">50%</output>
+      </div>
+    </fieldset>
+    <div>
+      <label for="islDistance">Maximum inter-satellite link distance (km)</label>
+      <input id="islDistance" type="range" min="0" max="5000" step="100" value="2000">
+      <output id="islDistanceValue" for="islDistance">2,000 km</output>
+    </div>
+    <div>
+      <strong>Lane Stadium to Buckingham Palace relay:</strong>
+      <div id="relayRoute">No route</div>
+    </div>
+    <section id="accessPanel" aria-labelledby="accessTitle" hidden>
+      <h2 id="accessTitle"></h2>
+      <div id="groundStationAccess">Ground stations: <span id="groundStationNames"></span></div>
+      <div>Satellites: <span id="satelliteNames"></span></div>
+    </section>
+  </div>
+  <script type="module" src="final.js">
+  </script>
+</body>
+
+</html>
